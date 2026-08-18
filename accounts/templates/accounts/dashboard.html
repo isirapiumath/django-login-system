@@ -1,20 +1,1045 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Learning Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            width: 260px;
+            min-height: 100vh;
+            background: rgba(255,255,255,0.02);
+            border-right: 1px solid rgba(255,255,255,0.06);
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            margin-bottom: 24px;
+        }
+
+        .sidebar-logo {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #fff 0%, #666 100%);
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .sidebar-logo svg { width: 20px; height: 20px; fill: #0a0a0a; }
+
+        .sidebar-brand-text h2 {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .sidebar-brand-text span {
+            font-size: 11px;
+            color: rgba(255,255,255,0.35);
+            font-weight: 400;
+        }
+
+        .nav-section {
+            margin-bottom: 28px;
+        }
+
+        .nav-section-title {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255,255,255,0.25);
+            font-weight: 600;
+            margin-bottom: 12px;
+            padding-left: 12px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            color: rgba(255,255,255,0.5);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            margin-bottom: 2px;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.05);
+            color: rgba(255,255,255,0.8);
+        }
+
+        .nav-item.active {
+            background: rgba(255,255,255,0.08);
+            color: #ffffff;
+        }
+
+        .nav-item svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .nav-item .badge {
+            margin-left: auto;
+            background: rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+
+        .nav-item .badge.soon {
+            background: rgba(255,200,50,0.12);
+            color: rgba(255,200,50,0.8);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            border-radius: 12px;
+            transition: background 0.2s ease;
+        }
+
+        .user-card:hover {
+            background: rgba(255,255,255,0.04);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #444, #222);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            border: 1px solid rgba(255,255,255,0.1);
+            flex-shrink: 0;
+        }
+
+        .user-card-info .name {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .user-card-info .role {
+            font-size: 11px;
+            color: rgba(255,255,255,0.35);
+        }
+
+        /* ── Main Content ── */
+        .main {
+            flex: 1;
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+
+        /* Top bar */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 36px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: sticky;
+            top: 0;
+            background: rgba(10,10,10,0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 50;
+        }
+
+        .topbar-left h1 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .topbar-left p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+            font-weight: 300;
+            margin-top: 2px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .topbar-icon {
+            width: 38px;
+            height: 38px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .topbar-icon:hover {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .topbar-icon svg { width: 18px; height: 18px; fill: rgba(255,255,255,0.5); }
+
+        .topbar-icon .notif-dot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 7px;
+            height: 7px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            border: 2px solid #0a0a0a;
+        }
+
+        .hamburger {
+            display: none;
+            width: 38px;
+            height: 38px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 11px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .hamburger svg { width: 20px; height: 20px; fill: rgba(255,255,255,0.6); }
+
+        /* Content area */
+        .content {
+            padding: 32px 36px;
+        }
+
+        /* ── Welcome Banner ── */
+        .welcome-banner {
+            background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 32px 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            animation: fadeSlide 0.6s ease forwards;
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        @keyframes fadeSlide {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-text h2 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .welcome-text h2 .wave {
+            display: inline-block;
+            animation: wave 2.5s ease-in-out infinite;
+            transform-origin: 70% 70%;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            10% { transform: rotate(14deg); }
+            20% { transform: rotate(-8deg); }
+            30% { transform: rotate(14deg); }
+            40% { transform: rotate(-4deg); }
+            50% { transform: rotate(10deg); }
+            60%, 100% { transform: rotate(0deg); }
+        }
+
+        .welcome-text p {
+            color: rgba(255,255,255,0.4);
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        .welcome-art {
+            font-size: 48px;
+            opacity: 0.8;
+        }
+
+        /* ── Stats Grid ── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 22px 20px;
+            transition: all 0.3s ease;
+            animation: fadeSlide 0.6s ease forwards;
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.15s; }
+        .stat-card:nth-child(3) { animation-delay: 0.2s; }
+        .stat-card:nth-child(4) { animation-delay: 0.25s; }
+
+        .stat-card:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.12);
+            transform: translateY(-4px);
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .stat-icon svg { width: 20px; height: 20px; }
+
+        .stat-icon.courses { background: rgba(100,180,255,0.1); }
+        .stat-icon.courses svg { fill: #64b4ff; }
+
+        .stat-icon.progress { background: rgba(107,255,138,0.1); }
+        .stat-icon.progress svg { fill: #6bff8a; }
+
+        .stat-icon.hours { background: rgba(200,150,255,0.1); }
+        .stat-icon.hours svg { fill: #c896ff; }
+
+        .stat-icon.certs { background: rgba(255,200,50,0.1); }
+        .stat-icon.certs svg { fill: #ffc832; }
+
+        .stat-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .stat-change {
+            font-size: 11px;
+            color: rgba(255,255,255,0.3);
+            margin-top: 4px;
+        }
+
+        /* ── Two-Column Layout ── */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 24px;
+            animation: fadeSlide 0.6s ease 0.3s forwards;
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .card-header h3 {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+        }
+
+        .card-header .view-all {
+            font-size: 12px;
+            color: rgba(255,255,255,0.35);
+            cursor: pointer;
+            transition: color 0.2s;
+            text-decoration: none;
+        }
+
+        .card-header .view-all:hover { color: rgba(255,255,255,0.7); }
+
+        /* ── My Courses (Empty State) ── */
+        .courses-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 36px 20px;
+            text-align: center;
+        }
+
+        .empty-illustration {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.04);
+            border: 1px dashed rgba(255,255,255,0.12);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            animation: emptyFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes emptyFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .empty-illustration svg { width: 36px; height: 36px; fill: rgba(255,255,255,0.15); }
+
+        .courses-empty h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .courses-empty p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.3);
+            max-width: 260px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .btn-explore {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-explore:hover {
+            background: rgba(255,255,255,0.12);
+            transform: translateY(-2px);
+        }
+
+        .btn-explore svg { width: 16px; height: 16px; fill: currentColor; }
+
+        /* ── Activity Timeline ── */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .timeline-item:last-child { border-bottom: none; }
+
+        .timeline-dot-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 4px;
+        }
+
+        .timeline-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            flex-shrink: 0;
+        }
+
+        .timeline-dot.green { background: #6bff8a; }
+        .timeline-dot.blue { background: #64b4ff; }
+        .timeline-dot.yellow { background: #ffc832; }
+
+        .timeline-content h4 {
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 3px;
+        }
+
+        .timeline-content p {
+            font-size: 11px;
+            color: rgba(255,255,255,0.3);
+        }
+
+        /* ── Quick Actions ── */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            animation: fadeSlide 0.6s ease 0.4s forwards;
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        .action-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 14px;
+            padding: 22px 20px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: center;
+        }
+
+        .action-card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(255,255,255,0.12);
+            transform: translateY(-3px);
+        }
+
+        .action-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+        }
+
+        .action-icon svg { width: 22px; height: 22px; fill: rgba(255,255,255,0.45); }
+
+        .action-card h4 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .action-card p {
+            font-size: 11px;
+            color: rgba(255,255,255,0.3);
+        }
+
+        /* ── Progress Ring ── */
+        .progress-ring-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px 0 8px;
+        }
+
+        .progress-ring {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin-bottom: 16px;
+        }
+
+        .progress-ring svg {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring .bg {
+            fill: none;
+            stroke: rgba(255,255,255,0.06);
+            stroke-width: 8;
+        }
+
+        .progress-ring .fg {
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 339.292;
+            stroke-dashoffset: 339.292;
+            transition: stroke-dashoffset 1.5s ease;
+        }
+
+        .progress-ring .percentage {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .progress-ring .percentage span {
+            font-size: 14px;
+            color: rgba(255,255,255,0.4);
+            font-weight: 400;
+        }
+
+        .progress-label {
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+            font-weight: 400;
+        }
+
+        .progress-sub-stats {
+            display: flex;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            width: 100%;
+            justify-content: center;
+        }
+
+        .progress-sub-stat {
+            text-align: center;
+        }
+
+        .progress-sub-stat .num {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .progress-sub-stat .lbl {
+            font-size: 11px;
+            color: rgba(255,255,255,0.35);
+            margin-top: 2px;
+        }
+
+        /* ── Sidebar Overlay for Mobile ── */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 99;
+        }
+
+        .sidebar-overlay.active { display: block; }
+
+        /* ── Responsive ── */
+        @media (max-width: 1100px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .two-col { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .topbar {
+                padding: 16px 20px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+
+            .welcome-art { font-size: 36px; }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
 
-    <h1>Login Successful!</h1>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-    <p>Welcome, {{ user.username }}!</p>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="sidebar-logo">
+                <svg viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+            </div>
+            <div class="sidebar-brand-text">
+                <h2>LearnHub</h2>
+                <span>Learning Platform</span>
+            </div>
+        </div>
 
-    <p>You are now logged in.</p><br><br>
+        <nav>
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a class="nav-item active" href="#">
+                    <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                    Dashboard
+                </a>
+                <a class="nav-item" href="#">
+                    <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+                    My Courses
+                    <span class="badge">0</span>
+                </a>
+                <a class="nav-item" href="#">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                    Assignments
+                    <span class="badge soon">Soon</span>
+                </a>
+            </div>
 
-    <form action="{% url 'logout' %}" method="POST">
-    {% csrf_token %}
-    <button type="submit">Logout</button>
-</form>
+            <div class="nav-section">
+                <div class="nav-section-title">Learning</div>
+                <a class="nav-item" href="#">
+                    <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+                    Browse Catalog
+                    <span class="badge soon">Soon</span>
+                </a>
+                <a class="nav-item" href="#">
+                    <svg viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                    Certificates
+                    <span class="badge soon">Soon</span>
+                </a>
+                <a class="nav-item" href="#">
+                    <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    Schedule
+                    <span class="badge soon">Soon</span>
+                </a>
+            </div>
 
+            <div class="nav-section">
+                <div class="nav-section-title">Account</div>
+                <a class="nav-item" href="#">
+                    <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                    Settings
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-card">
+                <div class="user-avatar">{{ user.username|first|upper }}</div>
+                <div class="user-card-info">
+                    <div class="name">{{ user.username }}</div>
+                    <div class="role">Student</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+        <header class="topbar">
+            <div style="display:flex;align-items:center;gap:16px;">
+                <div class="hamburger" id="hamburger">
+                    <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+                </div>
+                <div class="topbar-left">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back, {{ user.username }}!</p>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-icon">
+                    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                </div>
+                <div class="topbar-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+                    <span class="notif-dot"></span>
+                </div>
+                <form action="{% url 'logout' %}" method="POST" style="margin:0;">
+                    {% csrf_token %}
+                    <button type="submit" class="topbar-icon" title="Sign Out" style="border:none;cursor:pointer;">
+                        <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+                    </button>
+                </form>
+            </div>
+        </header>
+
+        <div class="content">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2><span class="wave">👋</span> Hello, {{ user.username }}!</h2>
+                    <p>You're all set. Start exploring courses and track your learning journey.</p>
+                </div>
+                <div class="welcome-art">🎓</div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon courses">
+                        <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+                    </div>
+                    <div class="stat-label">Enrolled Courses</div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-change">No courses yet</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon progress">
+                        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    </div>
+                    <div class="stat-label">Completed</div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-change">Complete courses to earn certificates</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon hours">
+                        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    </div>
+                    <div class="stat-label">Hours Learned</div>
+                    <div class="stat-value">0h</div>
+                    <div class="stat-change">Start learning today</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon certs">
+                        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                    </div>
+                    <div class="stat-label">Certificates</div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-change">Earn by completing courses</div>
+                </div>
+            </div>
+
+            <!-- Two Column: Courses + Progress -->
+            <div class="two-col">
+                <!-- My Courses -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>📚 My Courses</h3>
+                        <span class="view-all">Browse catalog →</span>
+                    </div>
+                    <div class="courses-empty">
+                        <div class="empty-illustration">
+                            <svg viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+                        </div>
+                        <h4>No courses enrolled yet</h4>
+                        <p>Explore our catalog and enroll in courses to begin your learning journey.</p>
+                        <button class="btn-explore">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                            Explore Courses
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Learning Progress -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>📊 Learning Progress</h3>
+                    </div>
+                    <div class="progress-ring-wrapper">
+                        <div class="progress-ring">
+                            <svg width="120" height="120">
+                                <circle class="bg" cx="60" cy="60" r="54"/>
+                                <circle class="fg" id="progressCircle" cx="60" cy="60" r="54"/>
+                            </svg>
+                            <div class="percentage">0<span>%</span></div>
+                        </div>
+                        <div class="progress-label">Overall completion</div>
+                        <div class="progress-sub-stats">
+                            <div class="progress-sub-stat">
+                                <div class="num">0</div>
+                                <div class="lbl">In Progress</div>
+                            </div>
+                            <div class="progress-sub-stat">
+                                <div class="num">0</div>
+                                <div class="lbl">Completed</div>
+                            </div>
+                            <div class="progress-sub-stat">
+                                <div class="num">0</div>
+                                <div class="lbl">Bookmarked</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card" style="margin-bottom: 28px; animation-delay: 0.35s;">
+                <div class="card-header">
+                    <h3>🕐 Recent Activity</h3>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot green"></div>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Account created successfully</h4>
+                            <p>Welcome to LearnHub! Your learning journey begins now.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot blue"></div>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Profile setup complete</h4>
+                            <p>You're ready to start enrolling in courses.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot-wrapper">
+                            <div class="timeline-dot yellow"></div>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Explore available courses</h4>
+                            <p>Browse our catalog to find courses that interest you.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <div class="action-card">
+                    <div class="action-icon">
+                        <svg viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+                    </div>
+                    <h4>Browse Courses</h4>
+                    <p>Explore available courses</p>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    </div>
+                    <h4>Edit Profile</h4>
+                    <p>Update your information</p>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">
+                        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+                    </div>
+                    <h4>Discussion Forum</h4>
+                    <p>Join the community</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile sidebar toggle
+        const hamburger = document.getElementById('hamburger');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                sidebar.classList.toggle('open');
+                overlay.classList.toggle('active');
+            });
+        }
+
+        if (overlay) {
+            overlay.addEventListener('click', () => {
+                sidebar.classList.remove('open');
+                overlay.classList.remove('active');
+            });
+        }
+
+        // Animate progress ring (0% for now)
+        // When courses are added, update this value
+        const progressCircle = document.getElementById('progressCircle');
+        const circumference = 2 * Math.PI * 54; // 339.292
+        const progress = 0; // Change this when courses exist
+        const offset = circumference - (progress / 100) * circumference;
+
+        setTimeout(() => {
+            progressCircle.style.strokeDashoffset = offset;
+        }, 500);
+    </script>
 </body>
 </html>
