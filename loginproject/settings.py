@@ -122,10 +122,18 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
 MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+    "default": {
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS": {
+            "host": "smtp.gmail.com",
+            "port": 587,
+            "username": "Enter Your Gmail Address",
+            "password": "Enter Your Gmail App password - not normal password",
+            "use_tls": True,
+        },
     },
 }
+
 
 LOGIN_URL = 'login'
 
